@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint6.Task0.V24.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint6.Task0.V8.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V24.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V8.Test
 {
     [TestClass]
     public sealed class DataServiceTest
@@ -10,9 +9,8 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V24.Test
         public void ValidCalc()
         {
             DataService ds = new DataService();
-            double x = 3;
             double res = ds.Calculate(3);
-            double ans = 1024;
+            double ans = 6.425; // 17 / sqrt(7) = 6.42539...
             Assert.AreEqual(ans, res);
         }
     }

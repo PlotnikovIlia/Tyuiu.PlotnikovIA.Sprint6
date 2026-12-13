@@ -1,4 +1,4 @@
-﻿namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V24
+﻿namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V8
 {
     partial class FormMain
     {
@@ -28,165 +28,165 @@
         /// </summary>
         private void InitializeComponent()
         {
-            textBoxInputX_KGV = new TextBox();
-            textBoxTask_KGV = new TextBox();
-            groupBoxInfo_KGV = new GroupBox();
-            pictureBoxFormula_KGV = new PictureBox();
-            groupBoxInput_KGV = new GroupBox();
-            labelInputX_KGV = new Label();
-            groupBoxOutput_KGV = new GroupBox();
-            labelOutputResult_KGV = new Label();
-            textBoxOutputResult_KGV = new TextBox();
-            buttoCalculate_KGV = new Button();
-            buttonAbout_KGV = new Button();
-            groupBoxInfo_KGV.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxFormula_KGV).BeginInit();
-            groupBoxInput_KGV.SuspendLayout();
-            groupBoxOutput_KGV.SuspendLayout();
+            textBoxInputX_PIA = new TextBox();
+            textBoxTask_PIA = new TextBox();
+            groupBoxInfo_PIA = new GroupBox();
+            pictureBoxFormula_PIA = new PictureBox();
+            groupBoxInput_PIA = new GroupBox();
+            labelInputX_PIA = new Label();
+            groupBoxOutput_PIA = new GroupBox();
+            labelOutputResult_PIA = new Label();
+            textBoxOutputResult_PIA = new TextBox();
+            buttonCalculate_PIA = new Button();
+            buttonAbout_PIA = new Button();
+            groupBoxInfo_PIA.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxFormula_PIA).BeginInit();
+            groupBoxInput_PIA.SuspendLayout();
+            groupBoxOutput_PIA.SuspendLayout();
             SuspendLayout();
             // 
-            // textBoxInputX_KGV
+            // textBoxInputX_PIA
             // 
-            textBoxInputX_KGV.Location = new Point(225, 95);
-            textBoxInputX_KGV.Name = "textBoxInputX_KGV";
-            textBoxInputX_KGV.Size = new Size(100, 23);
-            textBoxInputX_KGV.TabIndex = 0;
-            textBoxInputX_KGV.KeyPress += textBoxVarX_KeyPress;
+            textBoxInputX_PIA.Location = new Point(225, 95);
+            textBoxInputX_PIA.Name = "textBoxInputX_PIA";
+            textBoxInputX_PIA.Size = new Size(100, 23);
+            textBoxInputX_PIA.TabIndex = 0;
+            textBoxInputX_PIA.KeyPress += textBoxVarX_KeyPress;
             // 
-            // textBoxTask_KGV
+            // textBoxTask_PIA
             // 
-            textBoxTask_KGV.Location = new Point(23, 22);
-            textBoxTask_KGV.Multiline = true;
-            textBoxTask_KGV.Name = "textBoxTask_KGV";
-            textBoxTask_KGV.ReadOnly = true;
-            textBoxTask_KGV.Size = new Size(514, 209);
-            textBoxTask_KGV.TabIndex = 2;
-            textBoxTask_KGV.Text = "Дано выражение вычислить его значение при x = 3, результат вывести в TextBox. Округлить до трёх знаков после запятой.";
+            textBoxTask_PIA.Location = new Point(23, 22);
+            textBoxTask_PIA.Multiline = true;
+            textBoxTask_PIA.Name = "textBoxTask_PIA";
+            textBoxTask_PIA.ReadOnly = true;
+            textBoxTask_PIA.Size = new Size(514, 209);
+            textBoxTask_PIA.TabIndex = 2;
+            textBoxTask_PIA.Text = "Дано выражение y(x) = (2x^2 - 1) / sqrt(x^2 - 2). Вычислить его значение при x = 3, результат вывести в TextBox. Округлить до трёх знаков после запятой.";
             // 
-            // groupBoxInfo_KGV
+            // groupBoxInfo_PIA
             // 
-            groupBoxInfo_KGV.Controls.Add(pictureBoxFormula_KGV);
-            groupBoxInfo_KGV.Controls.Add(textBoxTask_KGV);
-            groupBoxInfo_KGV.Location = new Point(12, 12);
-            groupBoxInfo_KGV.Name = "groupBoxInfo_KGV";
-            groupBoxInfo_KGV.Size = new Size(776, 277);
-            groupBoxInfo_KGV.TabIndex = 3;
-            groupBoxInfo_KGV.TabStop = false;
-            groupBoxInfo_KGV.Text = "Условие";
+            groupBoxInfo_PIA.Controls.Add(pictureBoxFormula_PIA);
+            groupBoxInfo_PIA.Controls.Add(textBoxTask_PIA);
+            groupBoxInfo_PIA.Location = new Point(12, 12);
+            groupBoxInfo_PIA.Name = "groupBoxInfo_PIA";
+            groupBoxInfo_PIA.Size = new Size(776, 277);
+            groupBoxInfo_PIA.TabIndex = 3;
+            groupBoxInfo_PIA.TabStop = false;
+            groupBoxInfo_PIA.Text = "Условие";
             // 
-            // pictureBoxFormula_KGV
+            // pictureBoxFormula_PIA
             // 
-            pictureBoxFormula_KGV.Image = Properties.Resources.FormulaImageTask0;
-            pictureBoxFormula_KGV.ImageLocation = "";
-            pictureBoxFormula_KGV.Location = new Point(579, 22);
-            pictureBoxFormula_KGV.Name = "pictureBoxFormula_KGV";
-            pictureBoxFormula_KGV.Size = new Size(160, 40);
-            pictureBoxFormula_KGV.TabIndex = 3;
-            pictureBoxFormula_KGV.TabStop = false;
+            pictureBoxFormula_PIA.Image = Properties.Resources.FormulaImageTask0;
+            pictureBoxFormula_PIA.ImageLocation = "";
+            pictureBoxFormula_PIA.Location = new Point(579, 22);
+            pictureBoxFormula_PIA.Name = "pictureBoxFormula_PIA";
+            pictureBoxFormula_PIA.Size = new Size(160, 40);
+            pictureBoxFormula_PIA.TabIndex = 3;
+            pictureBoxFormula_PIA.TabStop = false;
             // 
-            // groupBoxInput_KGV
+            // groupBoxInput_PIA
             // 
-            groupBoxInput_KGV.Controls.Add(labelInputX_KGV);
-            groupBoxInput_KGV.Controls.Add(textBoxInputX_KGV);
-            groupBoxInput_KGV.Location = new Point(12, 295);
-            groupBoxInput_KGV.Name = "groupBoxInput_KGV";
-            groupBoxInput_KGV.Size = new Size(537, 143);
-            groupBoxInput_KGV.TabIndex = 4;
-            groupBoxInput_KGV.TabStop = false;
-            groupBoxInput_KGV.Text = "Ввод данных";
+            groupBoxInput_PIA.Controls.Add(labelInputX_PIA);
+            groupBoxInput_PIA.Controls.Add(textBoxInputX_PIA);
+            groupBoxInput_PIA.Location = new Point(12, 295);
+            groupBoxInput_PIA.Name = "groupBoxInput_PIA";
+            groupBoxInput_PIA.Size = new Size(537, 143);
+            groupBoxInput_PIA.TabIndex = 4;
+            groupBoxInput_PIA.TabStop = false;
+            groupBoxInput_PIA.Text = "Ввод данных";
             // 
-            // labelInputX_KGV
+            // labelInputX_PIA
             // 
-            labelInputX_KGV.AutoSize = true;
-            labelInputX_KGV.Location = new Point(225, 77);
-            labelInputX_KGV.Name = "labelInputX_KGV";
-            labelInputX_KGV.Size = new Size(89, 15);
-            labelInputX_KGV.TabIndex = 1;
-            labelInputX_KGV.Text = "Переменная X:";
+            labelInputX_PIA.AutoSize = true;
+            labelInputX_PIA.Location = new Point(225, 77);
+            labelInputX_PIA.Name = "labelInputX_PIA";
+            labelInputX_PIA.Size = new Size(89, 15);
+            labelInputX_PIA.TabIndex = 1;
+            labelInputX_PIA.Text = "Переменная X:";
             // 
-            // groupBoxOutput_KGV
+            // groupBoxOutput_PIA
             // 
-            groupBoxOutput_KGV.Controls.Add(labelOutputResult_KGV);
-            groupBoxOutput_KGV.Controls.Add(textBoxOutputResult_KGV);
-            groupBoxOutput_KGV.Location = new Point(555, 295);
-            groupBoxOutput_KGV.Name = "groupBoxOutput_KGV";
-            groupBoxOutput_KGV.Size = new Size(233, 143);
-            groupBoxOutput_KGV.TabIndex = 5;
-            groupBoxOutput_KGV.TabStop = false;
-            groupBoxOutput_KGV.Text = "Вывод данных";
+            groupBoxOutput_PIA.Controls.Add(labelOutputResult_PIA);
+            groupBoxOutput_PIA.Controls.Add(textBoxOutputResult_PIA);
+            groupBoxOutput_PIA.Location = new Point(555, 295);
+            groupBoxOutput_PIA.Name = "groupBoxOutput_PIA";
+            groupBoxOutput_PIA.Size = new Size(233, 143);
+            groupBoxOutput_PIA.TabIndex = 5;
+            groupBoxOutput_PIA.TabStop = false;
+            groupBoxOutput_PIA.Text = "Вывод данных";
             // 
-            // labelOutputResult_KGV
+            // labelOutputResult_PIA
             // 
-            labelOutputResult_KGV.AutoSize = true;
-            labelOutputResult_KGV.Location = new Point(6, 77);
-            labelOutputResult_KGV.Name = "labelOutputResult_KGV";
-            labelOutputResult_KGV.Size = new Size(63, 15);
-            labelOutputResult_KGV.TabIndex = 1;
-            labelOutputResult_KGV.Text = "Результат:";
-            labelOutputResult_KGV.TextAlign = ContentAlignment.TopCenter;
+            labelOutputResult_PIA.AutoSize = true;
+            labelOutputResult_PIA.Location = new Point(6, 77);
+            labelOutputResult_PIA.Name = "labelOutputResult_PIA";
+            labelOutputResult_PIA.Size = new Size(63, 15);
+            labelOutputResult_PIA.TabIndex = 1;
+            labelOutputResult_PIA.Text = "Результат:";
+            labelOutputResult_PIA.TextAlign = ContentAlignment.TopCenter;
             // 
-            // textBoxOutputResult_KGV
+            // textBoxOutputResult_PIA
             // 
-            textBoxOutputResult_KGV.Location = new Point(6, 95);
-            textBoxOutputResult_KGV.Name = "textBoxOutputResult_KGV";
-            textBoxOutputResult_KGV.ReadOnly = true;
-            textBoxOutputResult_KGV.Size = new Size(100, 23);
-            textBoxOutputResult_KGV.TabIndex = 0;
+            textBoxOutputResult_PIA.Location = new Point(6, 95);
+            textBoxOutputResult_PIA.Name = "textBoxOutputResult_PIA";
+            textBoxOutputResult_PIA.ReadOnly = true;
+            textBoxOutputResult_PIA.Size = new Size(100, 23);
+            textBoxOutputResult_PIA.TabIndex = 0;
             // 
-            // buttoCalculate_KGV
+            // buttonCalculate_PIA
             // 
-            buttoCalculate_KGV.Location = new Point(695, 444);
-            buttoCalculate_KGV.Name = "buttoCalculate_KGV";
-            buttoCalculate_KGV.Size = new Size(93, 47);
-            buttoCalculate_KGV.TabIndex = 6;
-            buttoCalculate_KGV.Text = "Выполнить";
-            buttoCalculate_KGV.UseVisualStyleBackColor = true;
-            buttoCalculate_KGV.Click += buttonCalculateClick;
+            buttonCalculate_PIA.Location = new Point(695, 444);
+            buttonCalculate_PIA.Name = "buttonCalculate_PIA";
+            buttonCalculate_PIA.Size = new Size(93, 47);
+            buttonCalculate_PIA.TabIndex = 6;
+            buttonCalculate_PIA.Text = "Выполнить";
+            buttonCalculate_PIA.UseVisualStyleBackColor = true;
+            buttonCalculate_PIA.Click += buttonCalculateClick;
             // 
-            // buttonAbout_KGV
+            // buttonAbout_PIA
             // 
-            buttonAbout_KGV.Location = new Point(640, 444);
-            buttonAbout_KGV.Name = "buttonAbout_KGV";
-            buttonAbout_KGV.Size = new Size(49, 47);
-            buttonAbout_KGV.TabIndex = 7;
-            buttonAbout_KGV.Text = "?";
-            buttonAbout_KGV.UseVisualStyleBackColor = true;
-            buttonAbout_KGV.Click += buttonAboutClick;
+            buttonAbout_PIA.Location = new Point(640, 444);
+            buttonAbout_PIA.Name = "buttonAbout_PIA";
+            buttonAbout_PIA.Size = new Size(49, 47);
+            buttonAbout_PIA.TabIndex = 7;
+            buttonAbout_PIA.Text = "?";
+            buttonAbout_PIA.UseVisualStyleBackColor = true;
+            buttonAbout_PIA.Click += buttonAboutClick;
             // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 503);
-            Controls.Add(buttonAbout_KGV);
-            Controls.Add(buttoCalculate_KGV);
-            Controls.Add(groupBoxOutput_KGV);
-            Controls.Add(groupBoxInput_KGV);
-            Controls.Add(groupBoxInfo_KGV);
+            Controls.Add(buttonAbout_PIA);
+            Controls.Add(buttonCalculate_PIA);
+            Controls.Add(groupBoxOutput_PIA);
+            Controls.Add(groupBoxInput_PIA);
+            Controls.Add(groupBoxInfo_PIA);
             Name = "FormMain";
-            Text = "Спринт 6 | Таск 0 | Вариант 24 | Крук Г.В.";
-            groupBoxInfo_KGV.ResumeLayout(false);
-            groupBoxInfo_KGV.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxFormula_KGV).EndInit();
-            groupBoxInput_KGV.ResumeLayout(false);
-            groupBoxInput_KGV.PerformLayout();
-            groupBoxOutput_KGV.ResumeLayout(false);
-            groupBoxOutput_KGV.PerformLayout();
+            Text = "Спринт 6 | Таск 0 | Вариант 8 | Плотников И.А.";
+            groupBoxInfo_PIA.ResumeLayout(false);
+            groupBoxInfo_PIA.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxFormula_PIA).EndInit();
+            groupBoxInput_PIA.ResumeLayout(false);
+            groupBoxInput_PIA.PerformLayout();
+            groupBoxOutput_PIA.ResumeLayout(false);
+            groupBoxOutput_PIA.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private TextBox textBoxInputX_KGV;
-        private TextBox textBoxTask_KGV;
-        private GroupBox groupBoxInfo_KGV;
-        private PictureBox pictureBoxFormula_KGV;
-        private GroupBox groupBoxInput_KGV;
-        private GroupBox groupBoxOutput_KGV;
-        private Button buttoCalculate_KGV;
-        private TextBox textBoxOutputResult_KGV;
-        private Label labelOutputResult_KGV;
-        private Label labelInputX_KGV;
-        private Button buttonAbout_KGV;
+        private TextBox textBoxInputX_PIA;
+        private TextBox textBoxTask_PIA;
+        private GroupBox groupBoxInfo_PIA;
+        private PictureBox pictureBoxFormula_PIA;
+        private GroupBox groupBoxInput_PIA;
+        private GroupBox groupBoxOutput_PIA;
+        private Button buttonCalculate_PIA;
+        private TextBox textBoxOutputResult_PIA;
+        private Label labelOutputResult_PIA;
+        private Label labelInputX_PIA;
+        private Button buttonAbout_PIA;
     }
 }

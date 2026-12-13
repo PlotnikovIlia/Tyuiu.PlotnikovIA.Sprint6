@@ -1,13 +1,13 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint6;
 
-
-namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V24.Lib
+namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V8.Lib
 {
-    public class DataService : ISprint6Task0V24
+    public class DataService : ISprint6Task0V8
     {
         public double Calculate(int x)
         {
-            return Math.Round(Math.Pow(x - 1, 3 * x + 1), 3);
+            // Формула: (2x^2 - 1) / sqrt(x^2 - 2)
+            return Math.Round((2 * Math.Pow(x, 2) - 1) / Math.Sqrt(Math.Pow(x, 2) - 2), 3);
         }
     }
 }
