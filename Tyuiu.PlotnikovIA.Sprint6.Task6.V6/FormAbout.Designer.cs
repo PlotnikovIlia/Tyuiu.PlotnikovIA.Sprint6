@@ -1,4 +1,4 @@
-﻿namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V11
+﻿namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
 {
     partial class FormAbout
     {

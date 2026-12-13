@@ -1,25 +1,22 @@
-﻿using Tyuiu.PlotnikovIA.Sprint6.Task6.V11.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V6.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Test
 {
     [TestClass]
     public sealed class DataServiceTest
     {
         [TestMethod]
-        public void TestMethod1()
+        public void ValidCalc()
         {
             DataService ds = new DataService();
-            string Dir = "C:\\DataSprint6";
-            string path = Path.Combine(Dir, "InPutDataFileTask6V11.txt");
 
-            string res = ds.CollectTextFromFile(path);
-            string ans = "btwMCZUcB" + Environment.NewLine +
-                "PADUsjhlu" + Environment.NewLine +
-                "JmjQKHd" + Environment.NewLine + 
-                "TMRyztkPxzEVkcarVMlQ" + Environment.NewLine +
-                "EUWCvEgL";
+            string input = "Big bear and small bird. Ball, table, cat!";
+            // Слова с 'b': Big, bear, bird, Ball, table
+            string expected = "Big bear bird Ball table";
 
-            Assert.AreEqual(ans, res);
+            string res = ds.Calculate(input);
+
+            Assert.AreEqual(expected, res);
         }
     }
 }

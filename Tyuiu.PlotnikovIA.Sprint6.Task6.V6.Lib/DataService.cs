@@ -1,32 +1,31 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Collections.Generic;
 using tyuiu.cources.programming.interfaces.Sprint6;
 
-
-namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V11.Lib
+namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Lib
 {
-    public class DataService : ISprint6Task6V11
+    public class DataService : ISprint6Task6V6
     {
-        public string CollectTextFromFile(string path)
+        // Метод принимает текст и возвращает строку из нужных слов
+        public string Calculate(string text)
         {
-            string text = File.ReadAllText(path);
-            string[] lines = File.ReadAllLines(path);
-            string result = "";
+            // Разбиваем текст на слова, используя пробелы и знаки препинания как разделители
+            char[] delimiters = new char[] { ' ', '.', ',', '!', '?', ';', ':', '-', '\r', '\n', '\t' };
+            string[] words = text.Split(delimiters, StringSplitOptions.RemoveEmptyEntries);
 
-            foreach (string line in lines)
+            List<string> result = new List<string>();
+
+            foreach (string word in words)
             {
-                string[] words = line.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-
-                if (words.Length >= 2)
+                // Проверяем, содержит ли слово букву 'b' (латинскую, в любом регистре)
+                if (word.Contains("b") || word.Contains("B"))
                 {
-                    string secondToLast = words[words.Length - 2];
-                    result += secondToLast + " ";
+                    result.Add(word);
                 }
             }
 
-            result = result.Trim();
-
-            return result;
+            // Объединяем найденные слова обратно в строку через пробел
+            return string.Join(" ", result);
         }
-        
     }
 }

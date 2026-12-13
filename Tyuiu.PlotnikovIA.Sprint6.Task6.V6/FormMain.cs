@@ -1,6 +1,9 @@
-using Tyuiu.PlotnikovIA.Sprint6.Task6.V11.Lib;
+using System;
+using System.IO;
+using System.Windows.Forms;
+using Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V11
+namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
 {
     public partial class FormMain : Form
     {
@@ -8,37 +11,56 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V11
         {
             InitializeComponent();
         }
-        private void buttonDone_Click(object sender, EventArgs e)
-        {
-            DataService ds = new DataService();
-            string res = ds.CollectTextFromFile(openFileDialogTask_KGV.FileName);
-            textBoxOutput_KGV.Text = res;
-            return;
-        }
 
         private void buttonAboutClick(object sender, EventArgs e)
         {
-            FormAbout f = new FormAbout();
-            f.Show();
+            MessageBox.Show("Таск 6, вариант 6 выполнил студент группы НТм-25-1 Плотников Илья Алексеевич", "О программе", MessageBoxButtons.OK);
         }
 
-        private void buttonOpenFile_Click(object sender, EventArgs e)
+        // Загрузка файла через OpenFileDialog
+        private void buttonLoadClick(object sender, EventArgs e)
         {
-            openFileDialogTask_KGV.ShowDialog();
-            string openFilePath = openFileDialogTask_KGV.FileName;
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Текстовые файлы (*.txt)|*.txt|Все файлы (*.*)|*.*";
+            openFileDialog.Title = "Выберите файл InPutFileTask6V6.txt";
 
-            string content = File.ReadAllText(openFilePath);
-            content = content.Replace("\r\n", "\n").Replace("\n", Environment.NewLine);
-
-            textBoxFromFile_KGV.Text = content;
-            groupBoxInput_KGV.Text = "Ввод: " + openFileDialogTask_KGV.FileName;
-            buttonCalculate_KGV.Enabled = true;
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // Читаем файл и выводим в textBoxIn_PIA
+                    string content = File.ReadAllText(openFileDialog.FileName);
+                    textBoxIn_PIA.Text = content;
+                    // Очищаем предыдущий результат
+                    textBoxOut_PIA.Clear();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка при чтении файла: " + ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
 
-        private void textBoxVarX_KeyPress(object sender, KeyPressEventArgs e)
+        // Выполнение расчета
+        private void buttonCalculateClick(object sender, EventArgs e)
         {
-            if (!((e.KeyChar >= '0' && e.KeyChar <= '9' || e.KeyChar == '-') || e.KeyChar == 8))
-                e.Handled = true;
+            if (string.IsNullOrWhiteSpace(textBoxIn_PIA.Text))
+            {
+                MessageBox.Show("Сначала загрузите файл!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataService ds = new DataService();
+            try
+            {
+                // Передаем текст из первого поля, получаем результат во второе
+                string result = ds.Calculate(textBoxIn_PIA.Text);
+                textBoxOut_PIA.Text = result;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка при вычислении: " + ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

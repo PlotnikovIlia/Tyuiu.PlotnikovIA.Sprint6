@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V11
+namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
 {
     public partial class FormAbout : Form
     {
