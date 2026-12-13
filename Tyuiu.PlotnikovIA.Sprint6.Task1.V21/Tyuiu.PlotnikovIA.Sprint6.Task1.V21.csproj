@@ -6,10 +6,11 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+	<EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Tyuiu.PlotnikovIA.Sprint6.Task1.V3.Lib\Tyuiu.PlotnikovIA.Sprint6.Task1.V3.Lib.csproj" />
+    <ProjectReference Include="..\Tyuiu.PlotnikovIA.Sprint6.Task1.V21.Lib\Tyuiu.PlotnikovIA.Sprint6.Task1.V21.Lib.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint6.Task1.V3.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint6.Task1.V21.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task1.V3.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task1.V21.Test
 {
     [TestClass]
     public sealed class DataServiceTest
@@ -10,10 +9,22 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task1.V3.Test
         public void ValidCalc()
         {
             DataService ds = new DataService();
-            double[] res = ds.GetMassFunction(-5, 5);
-            double[] ans = {19.81, 16.79, 13.87, 10.98, 7.94, 3, 3.23, -0.45, -3.79, -6.97, -10};
+            int start = -5;
+            int stop = 5;
 
-            CollectionAssert.AreEqual(ans, res);
+            double[] res = ds.GetMassFunction(start, stop);
+
+            // Проверяем размер массива (от -5 до 5 = 11 элементов)
+            Assert.AreEqual(11, res.Length);
+
+            // Проверяем x = -5: cos(-5) + sin(-5)/(2 - 2*(-5)) - 4*(-5) = 20.36
+            Assert.AreEqual(20.36, res[0]);
+
+            // Проверяем x = 1 (деление на ноль, ожидаем 0)
+            Assert.AreEqual(0, res[6]);
+
+            // Проверяем x = 5: cos(5) + sin(5)/(2 - 2*5) - 4*5 = -19.60
+            Assert.AreEqual(-19.60, res[10]);
         }
     }
 }
