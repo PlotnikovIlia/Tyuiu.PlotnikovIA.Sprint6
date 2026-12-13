@@ -1,30 +1,37 @@
-﻿using tyuiu.cources.programming.interfaces.Sprint6;
+﻿using System;
+using tyuiu.cources.programming.interfaces.Sprint6;
 
-
-namespace Tyuiu.PlotnikovIA.Sprint6.Task2.V15.Lib
+namespace Tyuiu.PlotnikovIA.Sprint6.Task2.V20.Lib
 {
-    public class DataService : ISprint6Task2V15
+    public class DataService : ISprint6Task2V20
     {
         public double[] GetMassFunction(int startValue, int stopValue)
         {
-            int len = Math.Abs(stopValue - startValue) + 1;
-            double[] res = new double[len];
+            double[] result = new double[stopValue - startValue + 1];
+            int index = 0;
 
-            for (int i = 0; i < len; i++)
+            for (int x = startValue; x <= stopValue; x++)
             {
-                var x = i + startValue;
-                if (3 * x + 1.2 == 0)
-                    res[i] = 0;
+                double denominator = x + 1.2;
+                double y;
+
+                // Проверка деления на ноль
+                if (denominator == 0)
+                {
+                    y = 0;
+                }
                 else
                 {
-                    res[i] = 2*Math.Sin(x)/ (3 * x + 1.2) + Math.Cos(x) - 14*x;
-                    res[i] = Math.Round(res[i], 2);
+                    // Формула: sin(x) / (x + 1.2) - sin(x) * 2 - 2x
+                    y = (Math.Sin(x) / denominator) - (Math.Sin(x) * 2) - (2 * x);
                 }
 
-
+                // Округление до 2 знаков
+                result[index] = Math.Round(y, 2);
+                index++;
             }
 
-            return res;
+            return result;
         }
     }
 }

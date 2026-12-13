@@ -1,6 +1,8 @@
-using Tyuiu.PlotnikovIA.Sprint6.Task2.V15.Lib;
+using System;
+using System.Windows.Forms;
+using Tyuiu.PlotnikovIA.Sprint6.Task2.V20.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task2.V15
+namespace Tyuiu.PlotnikovIA.Sprint6.Task2.V20
 {
     public partial class FormMain : Form
     {
@@ -9,48 +11,45 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task2.V15
             InitializeComponent();
         }
 
-        DataService ds = new DataService();
-        private void buttonDone_Click(object sender, EventArgs e)
+        private void buttonAboutClick(object sender, EventArgs e)
         {
+            MessageBox.Show("Таск 2, вариант 20 выполнил студент группы НТм-25-1 Плотников Илья Алексеевич", "О программе", MessageBoxButtons.OK);
+        }
+
+        private void buttonCalculateClick(object sender, EventArgs e)
+        {
+            DataService ds = new DataService();
             try
             {
-                int startStep = Convert.ToInt32(textBoxStart_KGV.Text);
-                int stopStep = Convert.ToInt32(textBoxEnd_KGV.Text);
+                int start = Convert.ToInt32(textBoxStart_PIA.Text);
+                int stop = Convert.ToInt32(textBoxStop_PIA.Text);
 
-                double[] valueArray = ds.GetMassFunction(startStep, stopStep);
-                int len = valueArray.Length;
-                
-                dataGridViewOutput_KGV.Columns.Clear();
-                dataGridViewOutput_KGV.Rows.Clear();
+                double[] result = ds.GetMassFunction(start, stop);
 
-                dataGridViewOutput_KGV.ColumnCount = 2;
-                dataGridViewOutput_KGV.Columns[0].Name = "X";
-                dataGridViewOutput_KGV.Columns[1].Name = "f(x)";
+                // Очищаем DataGridView перед новым заполнением
+                dataGridViewOutput_PIA.Rows.Clear();
 
-                double[] arr = Enumerable.Range(startStep, stopStep - startStep + 1).Select(x => (double)x).ToArray();
-
-                for (var i = 0; i < len; i++)
-                    dataGridViewOutput_KGV.Rows.Add(arr[i], valueArray[i]);
-
+                int index = 0;
+                for (int x = start; x <= stop; x++)
+                {
+                    // Добавляем строку с двумя значениями: X и F(X)
+                    dataGridViewOutput_PIA.Rows.Add(x, result[index]);
+                    index++;
+                }
             }
             catch
             {
-                MessageBox.Show("Неверно введены значения", "Ошибка", MessageBoxButtons.OK);
+                MessageBox.Show("Введите корректные целые числа для диапазона", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void buttonAboutClick(object sender, EventArgs e)
-        {
-            MessageBox.Show("Таск 2, вариант 15 выполнил студент группы НТм-25-1 Плотников Илья Алексеевич", "О программе", MessageBoxButtons.OK);
-        }
-
-
-
         private void textBoxVarX_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (!((e.KeyChar >= '0' && e.KeyChar <= '9' || e.KeyChar == '-') || e.KeyChar == 8))
+            // Разрешаем цифры, минус и Backspace
+            if (!((e.KeyChar >= '0' && e.KeyChar <= '9') || e.KeyChar == 8 || e.KeyChar == '-'))
+            {
                 e.Handled = true;
+            }
         }
-
     }
 }
