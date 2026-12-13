@@ -1,7 +1,7 @@
 using System.Text;
-using Tyuiu.PlotnikovIA.Sprint6.Task7.V5.Lib;
+using Tyuiu.PlotnikovIA.Sprint6.Task7.V25.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
+namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V25
 {
     public partial class FormMain : Form
     {
@@ -10,9 +10,9 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
         public FormMain()
         {
             InitializeComponent();
-            openFileDialogTask_KGV.Filter = "Значения, разделённые запятыми (*.csv)|*.csv|Все файлы (*.*)|*.*";
-            saveFileDialogTask_KGV.Filter = "Значения, разделённые запятыми (*.csv)|*.csv|Все файлы (*.*)|*.*";
-            saveFileDialogTask_KGV.FileName = "OutPutFileTask7.csv";
+            openFileDialogTask_PIA.Filter = "Значения, разделённые запятыми (*.csv)|*.csv|Все файлы (*.*)|*.*";
+            saveFileDialogTask_PIA.Filter = "Значения, разделённые запятыми (*.csv)|*.csv|Все файлы (*.*)|*.*";
+            saveFileDialogTask_PIA.FileName = "OutPutFileTask7.csv";
         }
 
         private static void FillGrid(DataGridView grid, int[,] matrix)
@@ -43,20 +43,20 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
 
         private void buttonOpenFile_Click(object sender, EventArgs e)
         {
-            if (openFileDialogTask_KGV.ShowDialog() != DialogResult.OK) 
+            if (openFileDialogTask_PIA.ShowDialog() != DialogResult.OK)
                 return;
 
             try
             {
-                int[,] matrix = ds.LoadMatrix1(openFileDialogTask_KGV.FileName);
-                FillGrid(dataGridViewIn_KGV, matrix);
+                int[,] matrix = ds.LoadMatrix1(openFileDialogTask_PIA.FileName);
+                FillGrid(dataGridViewIn_PIA, matrix);
 
-                dataGridViewOut_KGV.Rows.Clear();
-                dataGridViewOut_KGV.Columns.Clear();
+                dataGridViewOut_PIA.Rows.Clear();
+                dataGridViewOut_PIA.Columns.Clear();
 
-                groupBoxInput_KGV.Text = "Файл: " + openFileDialogTask_KGV.FileName;
-                buttonCalculate_KGV.Enabled = true;
-                buttonSave_KGV.Enabled = false;
+                groupBoxInput_PIA.Text = "Файл: " + openFileDialogTask_PIA.FileName;
+                buttonCalculate_PIA.Enabled = true;
+                buttonSave_PIA.Enabled = false;
             }
             catch (Exception ex)
             {
@@ -69,11 +69,11 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
         {
             try
             {
-                int[,] arrayValues = ds.GetMatrix(openFileDialogTask_KGV.FileName);
+                int[,] arrayValues = ds.GetMatrix(openFileDialogTask_PIA.FileName);
 
-                FillGrid(dataGridViewOut_KGV, arrayValues);
-                
-                buttonSave_KGV.Enabled = true;
+                FillGrid(dataGridViewOut_PIA, arrayValues);
+
+                buttonSave_PIA.Enabled = true;
             }
             catch (Exception ex)
             {
@@ -84,10 +84,10 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
 
         private void buttonSave_Click(object sender, EventArgs e)
         {
-            int[,] arrayValues = ds.GetMatrix(openFileDialogTask_KGV.FileName);
-            if (arrayValues == null) 
+            int[,] arrayValues = ds.GetMatrix(openFileDialogTask_PIA.FileName);
+            if (arrayValues == null)
                 return;
-            if (saveFileDialogTask_KGV.ShowDialog() != DialogResult.OK) 
+            if (saveFileDialogTask_PIA.ShowDialog() != DialogResult.OK)
                 return;
 
             try
@@ -106,8 +106,8 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
                     sb.Append(Environment.NewLine);
                 }
 
-                File.WriteAllText(saveFileDialogTask_KGV.FileName, sb.ToString());
-                MessageBox.Show("Файл сохранён:\n" + saveFileDialogTask_KGV.FileName, "Готово",
+                File.WriteAllText(saveFileDialogTask_PIA.FileName, sb.ToString());
+                MessageBox.Show("Файл сохранён:\n" + saveFileDialogTask_PIA.FileName, "Готово",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -120,7 +120,7 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
         private void buttonAboutClick(object sender, EventArgs e)
         {
             FormAbout f = new FormAbout();
-            f.Show();
+            f.ShowDialog(); // ShowDialog блокирует главное окно, пока открыто "О программе" (лучшая практика)
         }
     }
 }

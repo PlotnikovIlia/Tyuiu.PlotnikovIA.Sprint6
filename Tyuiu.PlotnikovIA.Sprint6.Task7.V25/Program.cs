@@ -1,4 +1,4 @@
-namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5
+namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V25
 {
     internal static class Program
     {

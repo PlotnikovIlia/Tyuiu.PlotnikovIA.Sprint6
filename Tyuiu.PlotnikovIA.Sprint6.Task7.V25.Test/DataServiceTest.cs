@@ -1,6 +1,6 @@
-﻿using Tyuiu.PlotnikovIA.Sprint6.Task7.V5.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint6.Task7.V25.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V25.Test
 {
     [TestClass]
     public sealed class DataServiceTest
@@ -8,37 +8,23 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V5.Test
         [TestMethod]
         public void TestGetMatrix()
         {
-            string path = Path.Combine(Path.GetTempPath(), "InPutFileTask7V5_test.csv");
-            File.WriteAllText(path, "5;3;-1\r\n0;7;1\r\n9;2;2\r\n4;4;10\r\n");
+            string path = Path.Combine(Path.GetTempPath(), "InPutFileTask7V25_test.csv");
+            // 7 столбцов. В 7-м (последнем): 10, 7, 0, 15
+            File.WriteAllText(path, "1;2;3;4;5;6;10\r\n1;2;3;4;5;6;7\r\n1;2;3;4;5;6;0\r\n1;2;3;4;5;6;15\r\n");
 
             DataService ds = new DataService();
             int[,] res = ds.GetMatrix(path);
 
+            // 10 кратно 5 -> 2
+            // 7 не кратно 5 -> 7
+            // 0 кратно 5 -> 2
+            // 15 кратно 5 -> 2
             int[,] wait = new int[,]
             {
-                { 5, 3, 2 },
-                { 0, 7, 2 },
-                { 9, 2, 2 },
-                { 4, 4, 10 }
-            };
-
-            CollectionAssert.AreEqual(wait, res);
-            File.Delete(path);
-        }
-
-        [TestMethod]
-        public void TestOtherColumnsNotChanged()
-        {
-            string path = Path.Combine(Path.GetTempPath(), "InPutFileTask7V5_test2.csv");
-            File.WriteAllText(path, "-5;-3;1\r\n1;0;3\r\n");
-
-            DataService ds = new DataService();
-            int[,] res = ds.GetMatrix(path);
-
-            int[,] wait = new int[,]
-            {
-                { -5, -3, 2 },
-                { 1, 0, 3 }
+                { 1, 2, 3, 4, 5, 6, 2 },
+                { 1, 2, 3, 4, 5, 6, 7 },
+                { 1, 2, 3, 4, 5, 6, 2 },
+                { 1, 2, 3, 4, 5, 6, 2 }
             };
 
             CollectionAssert.AreEqual(wait, res);
