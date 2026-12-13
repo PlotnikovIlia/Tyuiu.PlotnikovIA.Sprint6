@@ -15,16 +15,19 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V6.Lib
 
             foreach (string line in lines)
             {
-                string[] tokens = line.Split(new char[] { ' ', '\t', ';', ',' }, StringSplitOptions.RemoveEmptyEntries);
+                // ВАЖНО: Разбиваем ТОЛЬКО по пробелам и табам, не трогая запятые!
+                string[] tokens = line.Split(new char[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
 
                 foreach (string token in tokens)
                 {
-                    if (double.TryParse(token, NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
+                    // Заменяем запятую на точку для корректного парсинга (например, "-12,0" -> "-12.0")
+                    string normalized = token.Replace(",", ".");
+
+                    if (double.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
                     {
-                        // ВАЖНО: Сначала проверяем кратность 3 у исходного значения (с учетом погрешности double)
+                        // Проверяем кратность 3
                         if (Math.Abs(val % 3) < 1e-6)
                         {
-                            // И только потом округляем до 3 знаков для вывода
                             filteredNumbers.Add(Math.Round(val, 3));
                         }
                     }
