@@ -1,6 +1,6 @@
-﻿using Tyuiu.PlotnikovIA.Sprint6.Task4.V26.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint6.Task4.V2.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task4.V26.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task4.V2.Test
 {
     [TestClass]
     public sealed class DataServiceTest
@@ -9,10 +9,21 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task4.V26.Test
         public void ValidCalc()
         {
             DataService ds = new DataService();
-            double[] res = ds.GetMassFunction(-5, 5);
-            double[] ans = { 19.81, 16.79, 13.87, 10.98, 7.94, 3, 3.23, -0.45, -3.79, -6.97, -10 };
+            int start = -5;
+            int stop = 5;
 
-            CollectionAssert.AreEqual(ans, res);
+            double[] res = ds.GetMassFunction(start, stop);
+
+            Assert.AreEqual(11, res.Length);
+
+            // x = -5
+            Assert.AreEqual(59.49, res[0]);
+
+            // x = 0
+            Assert.AreEqual(0.57, res[5]);
+
+            // x = 5
+            Assert.AreEqual(59.60, res[10]);
         }
     }
 }
