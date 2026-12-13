@@ -1,21 +1,28 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint6;
-namespace Tyuiu.PlotnikovIA.Sprint6.Task3.V19.Lib
+
+namespace Tyuiu.PlotnikovIA.Sprint6.Task3.V17.Lib
 {
-    public class DataService : ISprint6Task3V19
+    public class DataService : ISprint6Task3V17
     {
         public int[,] Calculate(int[,] matrix)
         {
-            int rowsCount = matrix.GetLength(0);
-            int colsCount = matrix.GetLength(1);
-            int[] row = new int[rowsCount];
+            int rows = matrix.GetLength(0);
 
-            for (int i = 0; i < rowsCount; i++)
-                row[i] = matrix[i, colsCount-1];
+            // Извлекаем 4-й столбец (индекс 3) во временный массив
+            int[] column = new int[rows];
+            for (int i = 0; i < rows; i++)
+            {
+                column[i] = matrix[i, 3];
+            }
 
-            Array.Sort(row);
+            // Сортируем временный массив по возрастанию
+            Array.Sort(column);
 
-            for (int i = 0; i < rowsCount; i++)
-                matrix[i, colsCount - 1] = row[i];
+            // Возвращаем отсортированные значения обратно в матрицу
+            for (int i = 0; i < rows; i++)
+            {
+                matrix[i, 3] = column[i];
+            }
 
             return matrix;
         }

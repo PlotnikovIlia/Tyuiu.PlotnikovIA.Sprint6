@@ -1,34 +1,36 @@
-﻿using Tyuiu.PlotnikovIA.Sprint6.Task3.V19.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint6.Task3.V17.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task3.V19.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task3.V17.Test
 {
     [TestClass]
     public sealed class DataServiceTest
     {
         [TestMethod]
-        public void TestMethod1()
+        public void ValidCalc()
         {
-            int[,] mtrx = new int[5, 5]
-            {
-                { 4, 32, -20, 27, 21 },
-                { 17, 15, -1, -2, -1 },
-                { -3, 18, 12, -10, 29 },
-                { 7, -15, 2, -8, 12 },
-                { -10, 25, 5, 27, 21 }
-            };
-
             DataService ds = new DataService();
-            int[,] res = ds.Calculate(mtrx);
-            int[,] ans = new int[5, 5]
+
+            int[,] matrix = new int[,]
             {
-                { 4, 32, -20, 27, -1 }, 
-                { 17, 15, -1, -2, 12 }, 
-                { -3, 18, 12, -10, 21 }, 
-                { 7, -15, 2, -8, 21 },
-                { -10, 25, 5, 27, 29 } 
+                { 22,  32, -16,  24,  27 },
+                {  3, -20,  24, -20,  25 },
+                { 21,  17,  -8, -19,  17 },
+                {  8,  22,  28,  27,  19 },
+                { 11,  20,  12,  27,  29 }
             };
 
-            CollectionAssert.AreEqual(ans, res);
+            int[,] res = ds.Calculate(matrix);
+
+            // Проверяем 4-й столбец (индекс 3)
+            Assert.AreEqual(-20, res[0, 3]);
+            Assert.AreEqual(-19, res[1, 3]);
+            Assert.AreEqual(24, res[2, 3]);
+            Assert.AreEqual(27, res[3, 3]);
+            Assert.AreEqual(27, res[4, 3]);
+
+            // Проверяем, что остальные элементы не изменились (например, 0-й столбец)
+            Assert.AreEqual(22, res[0, 0]);
+            Assert.AreEqual(3, res[1, 0]);
         }
     }
 }
