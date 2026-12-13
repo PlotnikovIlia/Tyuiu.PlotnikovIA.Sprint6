@@ -27,40 +27,32 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task7.V25.Lib
                 for (int j = 0; j < parts[i].Length; j++)
                     matrix[i, j] = Convert.ToInt32(parts[i][j].Trim());
 
-            return matrix;
-        }
-
-        public int[,] LoadMatrix1(string path)
-        {
-            return LoadMatrix(path);
-        }
-
-        // Изменяем 7-й столбец (индекс 6)
-        public int[,] ReplaceSeventhColumn(int[,] matrix)
-        {
-            int rows = matrix.GetLength(0);
-            int columns = matrix.GetLength(1);
-            int[,] result = (int[,])matrix.Clone();
-
-            // Проверяем, что столбцов хотя бы 7 (индекс от 0 до 6)
+            // СРАЗУ ПРИМЕНЯЕМ ЛОГИКУ ЗАМЕНЫ В 7-М СТОЛБЦЕ
             if (columns > 6)
             {
                 for (int i = 0; i < rows; i++)
                 {
-                    // Если элемент в 7-м столбце кратен 5
-                    if (result[i, 6] % 5 == 0)
+                    // Если элемент в 7-м столбце (индекс 6) кратен 5
+                    if (matrix[i, 6] % 5 == 0)
                     {
-                        result[i, 6] = 2;
+                        matrix[i, 6] = 2;
                     }
                 }
             }
 
-            return result;
+            return matrix;
+        }
+
+        // Оставляем вспомогательные методы, чтобы не ломать интерфейс, 
+        // но теперь они возвращают уже обработанные данные
+        public int[,] LoadMatrix1(string path)
+        {
+            return LoadMatrix(path); // Теперь этот метод тоже возвращает измененную матрицу
         }
 
         public int[,] GetMatrix(string path)
         {
-            return ReplaceSeventhColumn(LoadMatrix(path));
+            return LoadMatrix(path);
         }
     }
 }
