@@ -1,7 +1,7 @@
 
-using Tyuiu.PlotnikovIA.Sprint6.Task0.V24.Lib;
+using Tyuiu.PlotnikovIA.Sprint6.Task0.V8.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V24
+namespace Tyuiu.PlotnikovIA.Sprint6.Task0.V8
 {
     internal static class Program
     {
