@@ -7,6 +7,9 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
 {
     public partial class FormMain : Form
     {
+        // Добавим переменную для хранения пути к выбранному файлу
+        private string selectedFilePath = "";
+
         public FormMain()
         {
             InitializeComponent();
@@ -17,7 +20,6 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
             MessageBox.Show("Таск 6, вариант 6 выполнил студент группы НТм-25-1 Плотников Илья Алексеевич", "О программе", MessageBoxButtons.OK);
         }
 
-        // Загрузка файла через OpenFileDialog
         private void buttonLoadClick(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -28,10 +30,12 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
             {
                 try
                 {
-                    // Читаем файл и выводим в textBoxIn_PIA
-                    string content = File.ReadAllText(openFileDialog.FileName);
+                    // Сохраняем путь к файлу
+                    selectedFilePath = openFileDialog.FileName;
+
+                    // Читаем файл и выводим в textBoxIn_PIA для наглядности
+                    string content = File.ReadAllText(selectedFilePath);
                     textBoxIn_PIA.Text = content;
-                    // Очищаем предыдущий результат
                     textBoxOut_PIA.Clear();
                 }
                 catch (Exception ex)
@@ -41,10 +45,9 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
             }
         }
 
-        // Выполнение расчета
-        private void buttonCollectTextFromFileClick(object sender, EventArgs e)
+        private void buttonCalculateClick(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(textBoxIn_PIA.Text))
+            if (string.IsNullOrWhiteSpace(selectedFilePath))
             {
                 MessageBox.Show("Сначала загрузите файл!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -53,8 +56,8 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
             DataService ds = new DataService();
             try
             {
-                // Передаем текст из первого поля, получаем результат во второе
-                string result = ds.CollectTextFromFile(textBoxIn_PIA.Text);
+                // Передаем ПУТЬ к файлу в метод
+                string result = ds.CollectTextFromFile(selectedFilePath);
                 textBoxOut_PIA.Text = result;
             }
             catch (Exception ex)

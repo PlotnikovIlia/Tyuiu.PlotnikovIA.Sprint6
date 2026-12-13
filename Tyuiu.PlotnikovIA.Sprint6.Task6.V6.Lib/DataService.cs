@@ -1,15 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using tyuiu.cources.programming.interfaces.Sprint6;
 
 namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Lib
 {
     public class DataService : ISprint6Task6V6
     {
-        // Метод принимает текст и возвращает строку из нужных слов
-        public string CollectTextFromFile(string text)
+        // Точное имя метода из интерфейса
+        public string CollectTextFromFile(string path)
         {
-            // Разбиваем текст на слова, используя пробелы и знаки препинания как разделители
+            // Читаем текст из файла по указанному пути
+            string text = File.ReadAllText(path);
+
+            // Разбиваем текст на слова по пробелам и знакам препинания
             char[] delimiters = new char[] { ' ', '.', ',', '!', '?', ';', ':', '-', '\r', '\n', '\t' };
             string[] words = text.Split(delimiters, StringSplitOptions.RemoveEmptyEntries);
 
@@ -17,14 +21,14 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Lib
 
             foreach (string word in words)
             {
-                // Проверяем, содержит ли слово букву 'b' (латинскую, в любом регистре)
+                // Проверяем наличие 'b' или 'B'
                 if (word.Contains("b") || word.Contains("B"))
                 {
                     result.Add(word);
                 }
             }
 
-            // Объединяем найденные слова обратно в строку через пробел
+            // Склеиваем найденные слова через пробел
             return string.Join(" ", result);
         }
     }

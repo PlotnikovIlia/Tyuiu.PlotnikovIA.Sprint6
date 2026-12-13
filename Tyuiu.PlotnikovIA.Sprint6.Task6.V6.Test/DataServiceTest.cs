@@ -1,4 +1,5 @@
 ﻿using Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Lib;
+using System.IO;
 
 namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Test
 {
@@ -10,13 +11,21 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Test
         {
             DataService ds = new DataService();
 
-            string input = "Big bear and small bird. Ball, table, cat!";
-            // Слова с 'b': Big, bear, bird, Ball, table
-            string expected = "Big bear bird Ball table";
+            // Создаем временный файл для теста
+            string tempPath = Path.GetTempFileName();
+            string input = "YebQ some text HbJcPW and cat";
+            File.WriteAllText(tempPath, input);
 
-            string res = ds.CollectTextFromFile(input);
+            // Вызываем метод, передавая путь к файлу
+            string res = ds.CollectTextFromFile(tempPath);
+
+            // Слова с 'b'/'B': YebQ, HbJcPW
+            string expected = "YebQ HbJcPW";
 
             Assert.AreEqual(expected, res);
+
+            // Удаляем временный файл
+            File.Delete(tempPath);
         }
     }
 }
