@@ -14,7 +14,7 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Test
             // Слова с 'b': Big, bear, bird, Ball, table
             string expected = "Big bear bird Ball table";
 
-            string res = ds.Calculate(input);
+            string res = ds.CollectTextFromFile(input);
 
             Assert.AreEqual(expected, res);
         }

@@ -42,7 +42,7 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
         }
 
         // Выполнение расчета
-        private void buttonCalculateClick(object sender, EventArgs e)
+        private void buttonCollectTextFromFileClick(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBoxIn_PIA.Text))
             {
@@ -54,7 +54,7 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6
             try
             {
                 // Передаем текст из первого поля, получаем результат во второе
-                string result = ds.Calculate(textBoxIn_PIA.Text);
+                string result = ds.CollectTextFromFile(textBoxIn_PIA.Text);
                 textBoxOut_PIA.Text = result;
             }
             catch (Exception ex)

@@ -7,7 +7,7 @@ namespace Tyuiu.PlotnikovIA.Sprint6.Task6.V6.Lib
     public class DataService : ISprint6Task6V6
     {
         // Метод принимает текст и возвращает строку из нужных слов
-        public string Calculate(string text)
+        public string CollectTextFromFile(string text)
         {
             // Разбиваем текст на слова, используя пробелы и знаки препинания как разделители
             char[] delimiters = new char[] { ' ', '.', ',', '!', '?', ';', ':', '-', '\r', '\n', '\t' };
