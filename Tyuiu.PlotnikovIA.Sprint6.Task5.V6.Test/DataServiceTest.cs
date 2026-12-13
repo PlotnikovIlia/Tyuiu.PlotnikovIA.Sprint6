@@ -1,21 +1,30 @@
-﻿using Tyuiu.PlotnikovIA.Sprint6.Task5.V22.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint6.Task5.V6.Lib;
+using System.IO;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V22.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V6.Test
 {
     [TestClass]
     public sealed class DataServiceTest
     {
         [TestMethod]
-        public void TestMethod1()
+        public void ValidCalc()
         {
             DataService ds = new DataService();
-            string Dir = "C:\\DataSprint6";
-            string path = Path.Combine(Dir, "InPutDataFileTask5V22.txt");
 
-            double[] res = ds.LoadFromDataFile(path);
-            double[] wait = { 12, 12.89, 35, 13.83, 12.76, 8.86 }; 
+            // Создаем временный файл для теста
+            string tempPath = Path.GetTempFileName();
+            // Записываем числа: 1.5, 6, 9.33, 12, 15, 19.5, 21
+            // Кратные 3: 6, 12, 15, 21
+            File.WriteAllText(tempPath, "1.5 6 9.33 12 15 19.5 21");
 
-            CollectionAssert.AreEqual(wait, res);
+            double[] res = ds.LoadFromDataFile(tempPath);
+
+            // Ожидаемый массив
+            double[] expected = { 6, 12, 15, 21 };
+
+            CollectionAssert.AreEqual(expected, res);
+
+            File.Delete(tempPath);
         }
     }
 }

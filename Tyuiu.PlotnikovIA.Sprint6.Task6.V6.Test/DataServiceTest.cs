@@ -1,6 +1,6 @@
 ﻿using Tyuiu.PlotnikovIA.Sprint6.Task6.V11.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V22.Test
+namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V6.Test
 {
     [TestClass]
     public sealed class DataServiceTest

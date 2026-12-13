@@ -1,16 +1,9 @@
-﻿namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V22
+﻿namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V6
 {
     partial class FormMain
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,173 +15,145 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            groupBoxTask_KGV = new GroupBox();
-            textBoxTask_KGV = new TextBox();
-            groupBoxOutput_KGV = new GroupBox();
-            dataGridViewOutput_KGV = new DataGridView();
-            buttonCalculate__KGV = new Button();
-            buttonOpen_KGV = new Button();
-            buttonAbout_KGV = new Button();
-            chartFunction_KGV = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            tableLayoutPanel_KGV = new TableLayoutPanel();
-            groupBoxButtons_KGV = new GroupBox();
-            groupBoxTask_KGV.SuspendLayout();
-            groupBoxOutput_KGV.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewOutput_KGV).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)chartFunction_KGV).BeginInit();
-            tableLayoutPanel_KGV.SuspendLayout();
-            groupBoxButtons_KGV.SuspendLayout();
+            textBoxTask_PIA = new TextBox();
+            groupBoxInfo_PIA = new GroupBox();
+            groupBoxOutput_PIA = new GroupBox();
+            dataGridViewOutput_PIA = new DataGridView();
+            ColumnIndex_PIA = new DataGridViewTextBoxColumn();
+            ColumnValue_PIA = new DataGridViewTextBoxColumn();
+            chartOutput_PIA = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            buttonCalculate_PIA = new Button();
+            buttonAbout_PIA = new Button();
+            groupBoxInfo_PIA.SuspendLayout();
+            groupBoxOutput_PIA.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewOutput_PIA).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)chartOutput_PIA).BeginInit();
             SuspendLayout();
             // 
-            // groupBoxTask_KGV
+            // textBoxTask_PIA
             // 
-            groupBoxTask_KGV.Controls.Add(textBoxTask_KGV);
-            groupBoxTask_KGV.Location = new Point(3, 3);
-            groupBoxTask_KGV.Name = "groupBoxTask_KGV";
-            groupBoxTask_KGV.Size = new Size(633, 127);
-            groupBoxTask_KGV.TabIndex = 0;
-            groupBoxTask_KGV.TabStop = false;
-            groupBoxTask_KGV.Text = "Условие";
+            textBoxTask_PIA.Location = new Point(23, 22);
+            textBoxTask_PIA.Multiline = true;
+            textBoxTask_PIA.Name = "textBoxTask_PIA";
+            textBoxTask_PIA.ReadOnly = true;
+            textBoxTask_PIA.Size = new Size(650, 100);
+            textBoxTask_PIA.TabIndex = 2;
+            textBoxTask_PIA.Text = "Прочитать данные из файла InPutFileTask5V6.txt. Вывести в dataGridView. \r\nДан список из 20 чисел. Вывести все числа, кратные 3. Построить диаграмму по этим значениям. \r\nУ вещественных значений округлить до трёх знаков после запятой.\r\nПуть к файлу: C:\\DataSprint5\\InPutFileTask5V6.txt";
             // 
-            // textBoxTask_KGV
+            // groupBoxInfo_PIA
             // 
-            textBoxTask_KGV.Location = new Point(21, 26);
-            textBoxTask_KGV.Multiline = true;
-            textBoxTask_KGV.Name = "textBoxTask_KGV";
-            textBoxTask_KGV.ReadOnly = true;
-            textBoxTask_KGV.Size = new Size(606, 95);
-            textBoxTask_KGV.TabIndex = 0;
-            textBoxTask_KGV.Text = "Прочитать данные из файла InPutFileTask5V22.txt. Вывести в dataGridView.Дан список из 20 чисел. Вывести все числа, больше 5.  Построить диаграмму по этим значениям.";
+            groupBoxInfo_PIA.Controls.Add(textBoxTask_PIA);
+            groupBoxInfo_PIA.Location = new Point(12, 12);
+            groupBoxInfo_PIA.Name = "groupBoxInfo_PIA";
+            groupBoxInfo_PIA.Size = new Size(700, 130);
+            groupBoxInfo_PIA.TabIndex = 3;
+            groupBoxInfo_PIA.TabStop = false;
+            groupBoxInfo_PIA.Text = "Условие";
             // 
-            // groupBoxOutput_KGV
+            // groupBoxOutput_PIA
             // 
-            groupBoxOutput_KGV.Controls.Add(dataGridViewOutput_KGV);
-            groupBoxOutput_KGV.Location = new Point(642, 136);
-            groupBoxOutput_KGV.Name = "groupBoxOutput_KGV";
-            groupBoxOutput_KGV.Size = new Size(200, 320);
-            groupBoxOutput_KGV.TabIndex = 1;
-            groupBoxOutput_KGV.TabStop = false;
-            groupBoxOutput_KGV.Text = "Вывод данных";
+            groupBoxOutput_PIA.Controls.Add(dataGridViewOutput_PIA);
+            groupBoxOutput_PIA.Controls.Add(chartOutput_PIA);
+            groupBoxOutput_PIA.Location = new Point(12, 150);
+            groupBoxOutput_PIA.Name = "groupBoxOutput_PIA";
+            groupBoxOutput_PIA.Size = new Size(700, 280);
+            groupBoxOutput_PIA.TabIndex = 5;
+            groupBoxOutput_PIA.TabStop = false;
+            groupBoxOutput_PIA.Text = "Вывод данных";
             // 
-            // dataGridViewOutput_KGV
+            // dataGridViewOutput_PIA
             // 
-            dataGridViewOutput_KGV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewOutput_KGV.Location = new Point(6, 22);
-            dataGridViewOutput_KGV.Name = "dataGridViewOutput_KGV";
-            dataGridViewOutput_KGV.Size = new Size(282, 503);
-            dataGridViewOutput_KGV.TabIndex = 0;
+            dataGridViewOutput_PIA.AllowUserToAddRows = false;
+            dataGridViewOutput_PIA.AllowUserToDeleteRows = false;
+            dataGridViewOutput_PIA.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridViewOutput_PIA.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewOutput_PIA.Columns.AddRange(new DataGridViewColumn[] { ColumnIndex_PIA, ColumnValue_PIA });
+            dataGridViewOutput_PIA.Location = new Point(6, 22);
+            dataGridViewOutput_PIA.Name = "dataGridViewOutput_PIA";
+            dataGridViewOutput_PIA.ReadOnly = true;
+            dataGridViewOutput_PIA.RowHeadersVisible = false;
+            dataGridViewOutput_PIA.Size = new Size(240, 252);
+            dataGridViewOutput_PIA.TabIndex = 0;
             // 
-            // buttonCalculate__KGV
+            // ColumnIndex_PIA
             // 
-            buttonCalculate__KGV.BackColor = Color.FromArgb(192, 255, 192);
-            buttonCalculate__KGV.Location = new Point(6, 32);
-            buttonCalculate__KGV.Name = "buttonCalculate__KGV";
-            buttonCalculate__KGV.Size = new Size(85, 68);
-            buttonCalculate__KGV.TabIndex = 2;
-            buttonCalculate__KGV.Text = "Выполнить";
-            buttonCalculate__KGV.UseVisualStyleBackColor = false;
-            buttonCalculate__KGV.Click += buttonDone_Click;
+            ColumnIndex_PIA.HeaderText = "№";
+            ColumnIndex_PIA.Name = "ColumnIndex_PIA";
+            ColumnIndex_PIA.ReadOnly = true;
             // 
-            // buttonOpen_KGV
+            // ColumnValue_PIA
             // 
-            buttonOpen_KGV.Location = new Point(119, 32);
-            buttonOpen_KGV.Name = "buttonOpen_KGV";
-            buttonOpen_KGV.Size = new Size(75, 68);
-            buttonOpen_KGV.TabIndex = 3;
-            buttonOpen_KGV.Text = "Открыть файл";
-            buttonOpen_KGV.UseVisualStyleBackColor = true;
-            buttonOpen_KGV.Click += buttonOpenCLick;
+            ColumnValue_PIA.HeaderText = "Значение (кратное 3)";
+            ColumnValue_PIA.Name = "ColumnValue_PIA";
+            ColumnValue_PIA.ReadOnly = true;
             // 
-            // buttonAbout_KGV
-            // 
-            buttonAbout_KGV.BackColor = SystemColors.ActiveCaption;
-            buttonAbout_KGV.Location = new Point(213, 32);
-            buttonAbout_KGV.Name = "buttonAbout_KGV";
-            buttonAbout_KGV.Size = new Size(75, 68);
-            buttonAbout_KGV.TabIndex = 4;
-            buttonAbout_KGV.Text = "Справка";
-            buttonAbout_KGV.UseVisualStyleBackColor = false;
-            buttonAbout_KGV.Click += buttonAboutClick;
-            // 
-            // chartFunction_KGV
+            // chartOutput_PIA
             // 
             chartArea1.Name = "ChartArea1";
-            chartFunction_KGV.ChartAreas.Add(chartArea1);
-            chartFunction_KGV.Location = new Point(3, 136);
-            chartFunction_KGV.Name = "chartFunction_KGV";
+            chartOutput_PIA.ChartAreas.Add(chartArea1);
+            chartOutput_PIA.Location = new Point(252, 22);
+            chartOutput_PIA.Name = "chartOutput_PIA";
             series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Column;
             series1.Name = "Series1";
-            chartFunction_KGV.Series.Add(series1);
-            chartFunction_KGV.Size = new Size(633, 525);
-            chartFunction_KGV.TabIndex = 5;
-            chartFunction_KGV.Text = "chart1";
+            chartOutput_PIA.Series.Add(series1);
+            chartOutput_PIA.Size = new Size(442, 252);
+            chartOutput_PIA.TabIndex = 9;
+            chartOutput_PIA.Text = "chart1";
             // 
-            // tableLayoutPanel_KGV
+            // buttonCalculate_PIA
             // 
-            tableLayoutPanel_KGV.ColumnCount = 2;
-            tableLayoutPanel_KGV.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 67.8344F));
-            tableLayoutPanel_KGV.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32.1656036F));
-            tableLayoutPanel_KGV.Controls.Add(groupBoxButtons_KGV, 1, 0);
-            tableLayoutPanel_KGV.Controls.Add(groupBoxTask_KGV, 0, 0);
-            tableLayoutPanel_KGV.Controls.Add(groupBoxOutput_KGV, 1, 1);
-            tableLayoutPanel_KGV.Controls.Add(chartFunction_KGV, 0, 1);
-            tableLayoutPanel_KGV.Dock = DockStyle.Fill;
-            tableLayoutPanel_KGV.Location = new Point(0, 0);
-            tableLayoutPanel_KGV.Name = "tableLayoutPanel_KGV";
-            tableLayoutPanel_KGV.RowCount = 2;
-            tableLayoutPanel_KGV.RowStyles.Add(new RowStyle(SizeType.Percent, 19.7622585F));
-            tableLayoutPanel_KGV.RowStyles.Add(new RowStyle(SizeType.Percent, 80.23774F));
-            tableLayoutPanel_KGV.Size = new Size(942, 673);
-            tableLayoutPanel_KGV.TabIndex = 6;
+            buttonCalculate_PIA.Location = new Point(590, 440);
+            buttonCalculate_PIA.Name = "buttonCalculate_PIA";
+            buttonCalculate_PIA.Size = new Size(99, 40);
+            buttonCalculate_PIA.TabIndex = 6;
+            buttonCalculate_PIA.Text = "Загрузить данные";
+            buttonCalculate_PIA.UseVisualStyleBackColor = true;
+            buttonCalculate_PIA.Click += buttonCalculateClick;
             // 
-            // groupBoxButtons_KGV
+            // buttonAbout_PIA
             // 
-            groupBoxButtons_KGV.Controls.Add(buttonCalculate__KGV);
-            groupBoxButtons_KGV.Controls.Add(buttonOpen_KGV);
-            groupBoxButtons_KGV.Controls.Add(buttonAbout_KGV);
-            groupBoxButtons_KGV.Location = new Point(642, 3);
-            groupBoxButtons_KGV.Name = "groupBoxButtons_KGV";
-            groupBoxButtons_KGV.Size = new Size(297, 127);
-            groupBoxButtons_KGV.TabIndex = 7;
-            groupBoxButtons_KGV.TabStop = false;
+            buttonAbout_PIA.Location = new Point(535, 440);
+            buttonAbout_PIA.Name = "buttonAbout_PIA";
+            buttonAbout_PIA.Size = new Size(49, 40);
+            buttonAbout_PIA.TabIndex = 7;
+            buttonAbout_PIA.Text = "?";
+            buttonAbout_PIA.UseVisualStyleBackColor = true;
+            buttonAbout_PIA.Click += buttonAboutClick;
             // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(942, 673);
-            Controls.Add(tableLayoutPanel_KGV);
+            ClientSize = new Size(724, 492);
+            Controls.Add(buttonAbout_PIA);
+            Controls.Add(buttonCalculate_PIA);
+            Controls.Add(groupBoxOutput_PIA);
+            Controls.Add(groupBoxInfo_PIA);
             Name = "FormMain";
-            Text = "Спринт 6 | Таск 5 | Вариант 22 | Крук Г.В.";
-            groupBoxTask_KGV.ResumeLayout(false);
-            groupBoxTask_KGV.PerformLayout();
-            groupBoxOutput_KGV.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridViewOutput_KGV).EndInit();
-            ((System.ComponentModel.ISupportInitialize)chartFunction_KGV).EndInit();
-            tableLayoutPanel_KGV.ResumeLayout(false);
-            groupBoxButtons_KGV.ResumeLayout(false);
+            Text = "Спринт 6 | Таск 5 | Вариант 6 | Плотников И.А.";
+            groupBoxInfo_PIA.ResumeLayout(false);
+            groupBoxInfo_PIA.PerformLayout();
+            groupBoxOutput_PIA.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridViewOutput_PIA).EndInit();
+            ((System.ComponentModel.ISupportInitialize)chartOutput_PIA).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private GroupBox groupBoxTask_KGV;
-        private GroupBox groupBoxOutput_KGV;
-        private Button buttonCalculate__KGV;
-        private Button buttonOpen_KGV;
-        private Button buttonAbout_KGV;
-        private TextBox textBoxTask_KGV;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chartFunction_KGV;
-        private DataGridView dataGridViewOutput_KGV;
-        private TableLayoutPanel tableLayoutPanel_KGV;
-        private GroupBox groupBoxButtons_KGV;
+        private TextBox textBoxTask_PIA;
+        private GroupBox groupBoxInfo_PIA;
+        private GroupBox groupBoxOutput_PIA;
+        private Button buttonCalculate_PIA;
+        private Button buttonAbout_PIA;
+        private DataGridView dataGridViewOutput_PIA;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartOutput_PIA;
+        private DataGridViewTextBoxColumn ColumnIndex_PIA;
+        private DataGridViewTextBoxColumn ColumnValue_PIA;
     }
 }

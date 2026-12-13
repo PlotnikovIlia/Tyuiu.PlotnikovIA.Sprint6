@@ -1,26 +1,42 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using tyuiu.cources.programming.interfaces.Sprint6;
 
-
-namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V22.Lib
+namespace Tyuiu.PlotnikovIA.Sprint6.Task5.V6.Lib
 {
-    public class DataService : ISprint6Task5V22
+    public class DataService : ISprint6Task5V6
     {
-
         public double[] LoadFromDataFile(string path)
         {
+            // Читаем все строки из файла
+            string[] lines = File.ReadAllLines(path);
+            List<double> filteredNumbers = new List<double>();
 
-            string text = File.ReadAllText(path);
-            text = text.Replace(",", ".");
-            string[] parts = text.Split(new char[] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (string line in lines)
+            {
+                // Разбиваем строку на отдельные числа (по пробелам, запятым, точкам с запятой)
+                string[] tokens = line.Split(new char[] { ' ', '\t', ';', ',' }, StringSplitOptions.RemoveEmptyEntries);
 
-            double[] result = parts
-                .Select(p => double.Parse(p, CultureInfo.InvariantCulture))
-                .Where(num => num > 5)
-                .Select(num => Math.Round(num, 3))
-                .ToArray();
+                foreach (string token in tokens)
+                {
+                    // Парсим число (с учетом возможной запятой)
+                    if (double.TryParse(token, NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
+                    {
+                        // Округляем до 3 знаков
+                        val = Math.Round(val, 3);
 
-            return result;
+                        // Проверяем кратность 3 (остаток от деления на 3 равен 0)
+                        if (val % 3 == 0)
+                        {
+                            filteredNumbers.Add(val);
+                        }
+                    }
+                }
+            }
+
+            return filteredNumbers.ToArray();
         }
     }
 }
